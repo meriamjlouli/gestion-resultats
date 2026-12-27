@@ -14,9 +14,6 @@ private:
     std::vector<Groupe> groupes;
     std::vector<Note> notes;
     
-    static constexpr double COEF_DS = 0.3;
-    static constexpr double COEF_TP = 0.2;
-    static constexpr double COEF_EXAMEN = 0.5;
     
     static double coefNote(TypeNote type);
 

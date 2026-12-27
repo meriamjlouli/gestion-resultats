@@ -11,7 +11,7 @@ double GestionResultats::coefNote(TypeNote type){
 
 bool GestionResultats::aNote ( int numInscription , const std::string& idMatiere)const{
     for (const Note& n : notes){
-        if (n.getnumInscription() == numInscription && n.getidMatiere() == idMatiere ){
+        if (n.getNumInscription() == numInscription && n.getIdMatiere() == idMatiere ){
             return true ;
         }
     }
@@ -22,8 +22,8 @@ bool GestionResultats::aNote ( int numInscription , const std::string& idMatiere
 double GestionResultats::moyenneMatiere (int numInscription , const std::string& idMatiere)const{
     double somme =0;
     double somcoef = 0;
-    for (const Notes& n : notes ){
-        if (n.getnumInscription == numInscription && n.getidMatiere == idMatiere){
+    for (const Note& n : notes ){
+        if (n.getNumInscription() == numInscription && n.getIdMatiere() == idMatiere){
             somme += n.getValeur()* coefNote(n.getType());
             somcoef += coefNote (n.getType());
         }
@@ -40,7 +40,7 @@ double GestionResultats::moyenneGroupeModule(int numInscription ,const GroupeMod
         somcoef +=m.getCoef();
     }
     if (somcoef == 0) return 0;
-        return somme /somcoef;
+    return somme /somcoef;
 }
 
 double GestionResultats::moyenneGenerale (int numInscription ,const Groupe& grp)const{
