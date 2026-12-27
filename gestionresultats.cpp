@@ -2,6 +2,13 @@ using namespace std;
 #include "gestionresultats.hpp"
 
 
+// constructeur avec parametres
+GestionResultats::GestionResultats(const std::vector<Enseignant>& ens,
+                                   const std::vector<Groupe>& grps,
+                                   const std::vector<Note>& nts)
+    : enseignants(ens), groupes(grps), notes(nts) {}
+
+
 double GestionResultats::coefNote(TypeNote type){
     if (type == TypeNote::DS) return COEF_DS;
     if (type == TypeNote::TP) return COEF_TP;
@@ -69,3 +76,13 @@ string GestionResultats::mention(double moyenne) {
     if (moyenne < 18) return "Très Bien";
     return "Excellent";
 }
+
+
+// affiche le nombre d'elements de chaque liste
+ostream& operator<<(ostream& os, const GestionResultats& g){
+    os << "Enseignants : " << g.enseignants.size()
+       << " | Groupes : " << g.groupes.size()
+       << " | Notes : " << g.notes.size();
+    return os;
+}
+

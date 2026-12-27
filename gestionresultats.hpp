@@ -1,6 +1,7 @@
 #ifndef gestionresultats_hpp
 #define gestionresultats_hpp
 
+#include <iostream>
 #include <string>
 #include <vector>
 #include "Enseignant.hpp"
@@ -20,6 +21,9 @@ private:
 
 public:
     GestionResultats() = default;
+    GestionResultats(const std::vector<Enseignant>& ens,
+                     const std::vector<Groupe>& grps,
+                     const std::vector<Note>& nts);
     
     std::vector<Enseignant>& getEnseignants() {
         return enseignants; }
@@ -37,6 +41,9 @@ public:
     static std::string mention(double moyenne);
     
     void afficherPV(const Groupe& groupe) const;
+
+    friend std::ostream& operator<<(std::ostream& os, const GestionResultats& g);
 };
 
 #endif
+
